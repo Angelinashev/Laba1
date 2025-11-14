@@ -5,327 +5,222 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Реєстрація та Вхід</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap');
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+<link rel="stylesheet" href="styles.css">
 
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 300;
-            line-height: 1.7;
-            color: #5D6D7E;
-            background-color: #F8F9FA;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background-color: #EAF2F8;
-            border-bottom: 1px solid #D6EAF8;
-        }
-
-        header h1 {
-            font-family: 'Lora', serif;
-            font-weight: 400;
-            font-style: italic;
-            font-size: 2.5em;
-            color: #5499C7;
-            margin: 0;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .form-section {
-            background: #FFFFFF;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(174, 214, 241, 0.3);
-            margin-bottom: 30px;
-        }
-
-        .form-section h2 {
-            text-align: center;
-            font-family: 'Lora', serif;
-            color: #5499C7;
-            border-bottom: 2px solid #EAF2F8;
-            padding-bottom: 15px;
-            margin-top: 0;
-            margin-bottom: 30px;
-        }
-
-        form {
-            display: grid;
-            gap: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group label {
-            color: #5D6D7E;
-            font-weight: 400;
-            margin-bottom: 8px;
-            font-size: 0.95em;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #BFD9EC;
-            background: white;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.95em;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #85C1E9;
-            box-shadow: 0 0 0 3px rgba(133, 193, 233, 0.1);
-        }
-
-        .radio-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .radio-group label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            color: #5D6D7E;
-            font-weight: 300;
-        }
-
-        .radio-group input[type="radio"] {
-            width: auto;
-            margin: 0;
-            cursor: pointer;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 10px 0;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: auto;
-            cursor: pointer;
-        }
-
-        .checkbox-group label {
-            cursor: pointer;
-            margin: 0;
-        }
-
-        .form-buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 10px;
-        }
-
-        .btn {
-            flex: 1;
-            background-color: #85C1E9;
-            border: none;
-            padding: 14px 20px;
-            border-radius: 8px;
-            color: white;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-            font-size: 1em;
-            transition: background-color 0.3s ease, transform 0.1s ease;
-        }
-
-        .btn:hover {
-            background-color: #5499C7;
-        }
-
-        .btn:active {
-            transform: translateY(1px);
-        }
-
-        .btn.cancel {
-            background-color: #AEB6BF;
-        }
-
-        .btn.cancel:hover {
-            background-color: #85929E;
-        }
-
-        .back-link {
-            text-align: center;
-            margin-top: 30px;
-        }
-
-        .back-link a {
-            display: inline-block;
-            background-color: #5499C7;
-            color: white;
-            text-decoration: none;
-            padding: 12px 30px;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color 0.3s ease;
-        }
-
-        .back-link a:hover {
-            background-color: #2E75B6;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .form-buttons {
-                flex-direction: column;
-            }
-
-            header h1 {
-                font-size: 2em;
-            }
-
-            .form-section {
-                padding: 25px 20px;
-            }
-        }
-
-        .required {
-            color: #E74C3C;
-        }
-    </style>
-</head>
+</head> 
 
 <body>
     <header>
         <h1>Реєстрація та Вхід</h1>
+        <nav>
+            <ul>
+                <li><a href="#registration">| Реєстрація |</a></li>
+                <li><a href="#login">| Вхід |</a></li>
+                <li><a href="#feedback">| Зворотній зв'язок |</a></li>
+                <li><a href="laba.html">| Головна |</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
-        <section id="registration" class="form-section">
-            <h2>Форма реєстрації</h2>
-            <form id="registrationForm">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="name">Ім'я <span class="required">*</span></label>
-                        <input type="text" id="name" name="name" required>
+        <!-- Текст з обтіканням ліворуч, 3 фото справа -->
+        <section class="info-block">
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <div class="text-photo-block">
+                        <img src="images/photo1.jpg" class="float-left" alt="Міша в Україні">
+                        <p>
+                            Американський актор Міша Коллінз, відомий за роллю янгола Кастіеля, неодноразово відвідував Україну.
+                            Він підкреслює, що зрозуміти війну можливо лише побачивши її наслідки особисто.
+                        </p>
                     </div>
 
-                    <div class="form-group">
-                        <label for="surname">Прізвище <span class="required">*</span></label>
-                        <input type="text" id="surname" name="surname" required>
+                    <div class="text-photo-block clear-block">
+                        <img src="images/photo2.jpg" class="no-float" alt="Міша підтримує Україну">
+                    </div>
+                    
+                    <p>
+                        У своїх виступах актор наголошує, що українці є сильними, сміливими та незламними.
+                        Він закликає світ продовжувати підтримку, адже свобода — універсальна цінність.
+                    </p>
+
+                    <div class="text-photo-block clear-block">
+                        <img src="images/photo3.jpg" class="no-float" alt="Міша в зоні руйнувань">
+                    </div>
+                    
+                    <p>
+                        Міша бачив знищені будівлі, поранених людей, дітей без батьків.
+                        Він підкреслює, що українська боротьба — це боротьба людяності проти терору.
+                    </p>
+                    
+                    <p>
+                        Актор записував звернення та допомагав волонтерам.
+                        Він пообіцяв продовжувати допомогу Україні та розповсюджувати інформацію у світі.
+                    </p>
+                </div>
+
+                <!-- 3 фото справа -->
+                <div class="absolute-gallery-container">
+                    <div class="absolute-gallery-item" style="left: 50px; top: 50px;">
+                        <img src="images/photo2.jpg" alt="Фото 1">
+                    </div>
+
+                    <div class="absolute-gallery-item" style="left: 250px; top: 100px;">
+                        <img src="images/photo3.jpg" alt="Фото 2">
+                    </div>
+
+                    <div class="absolute-gallery-item" style="left: 450px; top: 150px;">
+                        <img src="images/photo1.jpg" alt="Фото 3">
                     </div>
                 </div>
-
-                <div class="form-group">
-                    <label>Стать <span class="required">*</span></label>
-                    <div class="radio-group">
-                        <label>
-                            <input type="radio" name="gender" value="male" required>
-                            Чоловіча
-                        </label>
-                        <label>
-                            <input type="radio" name="gender" value="female">
-                            Жіноча
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="age">Вік <span class="required">*</span></label>
-                        <input type="number" id="age" name="age" min="1" max="120" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="birthday">Дата народження</label>
-                        <input type="date" id="birthday" name="birthday">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="country">Країна проживання</label>
-                    <select id="country" name="country">
-                        <option value="ukraine">Україна</option>
-                        <option value="usa">США</option>
-                        <option value="canada">Канада</option>
-                        <option value="other">Інша</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Номер телефону</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+38(0XX)XXX-XX-XX">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Електронна пошта <span class="required">*</span></label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Пароль <span class="required">*</span></label>
-                    <input type="password" id="password" name="password" required>
-                </div>
-
-                <div class="checkbox-group">
-                    <input type="checkbox" id="terms" required>
-                    <label for="terms">Я згоден з умовами <span class="required">*</span></label>
-                </div>
-
-                <div class="form-buttons">
-                    <button type="submit" class="btn">Зареєструватися</button>
-                    <button type="reset" class="btn cancel">Очистити</button>
-                </div>
-            </form>
+            </div>
         </section>
 
-        <section id="login" class="form-section">
-            <h2>Форма входу</h2>
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="loginEmail">Логін (ел. пошта) <span class="required">*</span></label>
-                    <input type="email" id="loginEmail" name="loginEmail" required>
-                </div>
+        <!-- Липке меню для форм (з'являється після галереї) -->
+        <nav class="forms-sticky-menu">
+            <ul>
+                <li><a href="#registration">Форма реєстрації</a></li>
+                <li><a href="#login">Форма входу</a></li>
+                <li><a href="#feedback">Форма зворотного зв'язку</a></li>
+            </ul>
+        </nav>
 
-                <div class="form-group">
-                    <label for="loginPassword">Пароль <span class="required">*</span></label>
-                    <input type="password" id="loginPassword" name="loginPassword" required>
-                </div>
+        <!-- Форми в одному рядку -->
+        <div class="forms-container">
+            <section id="registration" class="form-section">
+                <h2>Форма реєстрації</h2>
+                <form id="registrationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ім'я <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
 
-                <div class="form-buttons">
-                    <button type="submit" class="btn">Увійти</button>
-                </div>
-            </form>
-        </section>
+                        <div class="form-group">
+                            <label for="surname">Прізвище <span class="required">*</span></label>
+                            <input type="text" id="surname" name="surname" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Стать <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="gender" value="male" required>
+                                Чоловіча
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="female">
+                                Жіноча
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Вік <span class="required">*</span></label>
+                            <input type="number" id="age" name="age" min="1" max="120" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthday">Дата народження</label>
+                            <input type="date" id="birthday" name="birthday">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Країна проживання</label>
+                        <select id="country" name="country">
+                            <option value="ukraine">Україна</option>
+                            <option value="usa">США</option>
+                            <option value="canada">Канада</option>
+                            <option value="other">Інша</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Номер телефону</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+38(0XX)XXX-XX-XX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Електронна пошта <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Пароль <span class="required">*</span></label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">Я згоден з умовами <span class="required">*</span></label>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn">Зареєструватися</button>
+                        <button type="reset" class="btn cancel">Очистити</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="login" class="form-section">
+                <h2>Форма входу</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Логін (ел. пошта) <span class="required">*</span></label>
+                        <input type="email" id="loginEmail" name="loginEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль <span class="required">*</span></label>
+                        <input type="password" id="loginPassword" name="loginPassword" required>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn">Увійти</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="feedback" class="form-section">
+                <h2>Форма зворотного зв'язку</h2>
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label for="feedbackName">Ім'я <span class="required">*</span></label>
+                        <input type="text" id="feedbackName" name="feedbackName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackEmail">Ел. пошта <span class="required">*</span></label>
+                        <input type="email" id="feedbackEmail" name="feedbackEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackTopic">Тема повідомлення</label>
+                        <select id="feedbackTopic" name="feedbackTopic">
+                            <option value="">Оберіть тему</option>
+                            <option value="question">Питання</option>
+                            <option value="suggestion">Пропозиція</option>
+                            <option value="complaint">Скарга</option>
+                            <option value="other">Інше</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackMessage">Повідомлення <span class="required">*</span></label>
+                        <textarea id="feedbackMessage" name="feedbackMessage" rows="5" required></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn">Відправити</button>
+                    </div>
+                </form>
+            </section>
+        </div>
 
         <div class="back-link">
             <a href="laba.html">← Повернутися на головну</a>
