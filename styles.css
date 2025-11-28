@@ -1,20 +1,32 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap');
+
+:root {
+  --primary-color: rgba(28, 22, 59, 0.95);
+  --text-color: #5D6D7E;
+  --accent-color: #5499C7;
+  --font-main: 'Montserrat', sans-serif;
+  --font-heading: 'Lora', serif;
+}
 
 * {
     box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+}
+
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-main);
     font-weight: 300;
     line-height: 1.7;
-    color: #5D6D7E;
+    color: var(--text-color);
     background-color: #F8F9FA;
     margin: 0;
     padding: 0;
 }
 
-/* Липке меню */
 .sticky-menu {
     position: sticky;
     top: 0;
@@ -25,27 +37,27 @@ body {
 
 header {
     text-align: center;
-    padding: 40px 20px;
+    padding: clamp(15px, 3vw, 25px) 20px;
     background-color: #EAF2F8;
     border-bottom: 1px solid #D6EAF8;
 }
 
 header h1 {
-    font-family: 'Lora', serif;
+    font-family: var(--font-heading);
     font-weight: 400;
     font-style: italic;
-    font-size: 2.5em;
-    color: #5499C7;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: var(--accent-color);
     margin: 0;
 }
 
 header nav ul {
     list-style: none;
     padding: 0;
-    margin-top: 20px;
+    margin-top: clamp(10px, 2vw, 15px);
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: clamp(10px, 2vw, 20px);
     flex-wrap: wrap;
 }
 
@@ -57,27 +69,33 @@ header nav ul li a {
     color: #85C1E9;
     text-decoration: none;
     font-weight: 400;
+    font-size: clamp(0.85rem, 2vw, 1rem);
     transition: color 0.3s ease;
+    white-space: nowrap;
 }
 
 header nav ul li a:hover {
-    color: #5499C7;
+    color: var(--accent-color);
 }
 
 main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
+    padding: clamp(15px, 3vw, 20px);
 }
 
-/* Стилі для біографії */
 article {
-    margin-bottom: 60px;
+    margin-bottom: clamp(30px, 8vw, 60px);
 }
 
 article h2, article h3 {
-    font-family: 'Lora', serif;
-    color: #5499C7;
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+article p {
+    font-size: clamp(0.9rem, 2vw, 1rem);
 }
 
 blockquote {
@@ -85,26 +103,26 @@ blockquote {
     padding-left: 20px;
     margin: 20px 0;
     font-style: italic;
-    color: #5D6D7E;
+    color: var(--text-color);
+    font-size: clamp(0.9rem, 2vw, 1rem);
 }
 
-/* Фотогалерея */
 #photo-section {
-    margin-bottom: 60px;
+    margin-bottom: clamp(30px, 8vw, 60px);
 }
 
 #photo-section h2 {
     text-align: center;
-    font-family: 'Lora', serif;
-    color: #5499C7;
-    font-size: 2em;
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    font-size: clamp(1.5rem, 4vw, 2rem);
     margin-bottom: 30px;
 }
 
 .gallery-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: clamp(15px, 3vw, 30px);
     margin-bottom: 50px;
 }
 
@@ -120,6 +138,7 @@ blockquote {
     height: auto;
     display: block;
     transition: transform 0.3s ease;
+    max-width: 100%;
 }
 
 .gallery-item:hover img {
@@ -130,20 +149,19 @@ blockquote {
     display: block;
 }
 
-/* Галерея з абсолютним позиціонуванням */
 .absolute-gallery-container {
     position: relative;
     width: 100%;
     max-width: 700px;
-    height: 450px;
-    margin: 0 auto 60px;
+    height: clamp(300px, 60vw, 450px);
+    margin: 0 auto clamp(30px, 8vw, 60px);
     background-color: transparent;
     border-radius: 10px;
 }
 
 .absolute-gallery-item {
     position: absolute;
-    width: 200px;
+    width: clamp(120px, 25vw, 200px);
 }
 
 .absolute-gallery-item img {
@@ -153,6 +171,7 @@ blockquote {
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 100%;
 }
 
 .absolute-gallery-item img:hover {
@@ -160,21 +179,22 @@ blockquote {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
-/* Таблиця фільмографії */
 #filmography {
-    margin-bottom: 60px;
+    margin-bottom: clamp(30px, 8vw, 60px);
+    overflow-x: auto;
 }
 
 #filmography h2 {
     text-align: center;
-    font-family: 'Lora', serif;
-    color: #5499C7;
-    font-size: 2em;
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    font-size: clamp(1.5rem, 4vw, 2rem);
     margin-bottom: 30px;
 }
 
 .film-table {
     width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
     background: white;
     border-radius: 10px;
@@ -183,9 +203,9 @@ blockquote {
 }
 
 .film-table caption {
-    font-family: 'Lora', serif;
-    font-size: 1.5em;
-    color: #5499C7;
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    color: var(--accent-color);
     padding: 15px;
     font-weight: 600;
 }
@@ -196,14 +216,16 @@ blockquote {
 }
 
 .film-table th {
-    padding: 15px;
+    padding: clamp(10px, 2vw, 15px);
     text-align: left;
     font-weight: 600;
+    font-size: clamp(0.85rem, 2vw, 1rem);
 }
 
 .film-table td {
-    padding: 12px 15px;
+    padding: clamp(8px, 2vw, 12px) clamp(10px, 2vw, 15px);
     border-bottom: 1px solid #EAF2F8;
+    font-size: clamp(0.8rem, 2vw, 0.95rem);
 }
 
 .film-table tbody tr:hover {
@@ -214,21 +236,21 @@ blockquote {
     border-bottom: none;
 }
 
-/* Секція з текстом та фото */
 .info-block {
-    margin-bottom: 60px;
+    margin-bottom: clamp(30px, 8vw, 60px);
 }
 
 .content-wrapper {
     display: flex;
-    gap: 40px;
+    gap: clamp(20px, 4vw, 40px);
     align-items: flex-start;
     margin-bottom: 40px;
+    flex-wrap: wrap;
 }
 
 .text-content {
     flex: 1;
-    max-width: 600px;
+    min-width: 280px;
 }
 
 .text-photo-block {
@@ -243,13 +265,15 @@ blockquote {
 
 .text-photo-block p {
     text-align: justify;
+    font-size: clamp(0.9rem, 2vw, 1rem);
 }
 
 .float-left {
     float: left;
-    width: 270px;
+    width: clamp(180px, 40vw, 270px);
     margin: 0 20px 15px 0;
     border-radius: 10px;
+    max-width: 100%;
 }
 
 .no-float {
@@ -260,7 +284,6 @@ blockquote {
     border-radius: 10px;
 }
 
-/* Липке меню для форм */
 .forms-sticky-menu {
     position: sticky;
     top: 0;
@@ -278,7 +301,7 @@ blockquote {
     justify-content: center;
     margin: 0;
     padding: 0;
-    gap: 30px;
+    gap: clamp(15px, 4vw, 30px);
     flex-wrap: wrap;
 }
 
@@ -286,6 +309,7 @@ blockquote {
     text-decoration: none;
     color: #2f6b94;
     font-weight: 600;
+    font-size: clamp(0.85rem, 2vw, 1rem);
     transition: color 0.3s ease;
 }
 
@@ -293,32 +317,32 @@ blockquote {
     color: #0b4a6b;
 }
 
-/* Контейнер форм */
 .forms-container {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
     margin-bottom: 40px;
-    max-width: 700px;
+    max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
 }
 
 .form-section {
     background: #FFFFFF;
-    padding: 35px;
+    padding: clamp(20px, 5vw, 35px);
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(174, 214, 241, 0.3);
 }
 
 .form-section h2 {
     text-align: center;
-    font-family: 'Lora', serif;
-    color: #5499C7;
+    font-family: var(--font-heading);
+    color: var(--accent-color);
     border-bottom: 2px solid #EAF2F8;
     padding-bottom: 15px;
     margin-top: 0;
     margin-bottom: 30px;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
 }
 
 form {
@@ -332,22 +356,22 @@ form {
 }
 
 .form-group label {
-    color: #5D6D7E;
+    color: var(--text-color);
     font-weight: 400;
     margin-bottom: 8px;
-    font-size: 0.95em;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 12px;
+    padding: clamp(10px, 2vw, 12px);
     border-radius: 8px;
     border: 1px solid #BFD9EC;
     background: white;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.95em;
+    font-family: var(--font-main);
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -370,8 +394,9 @@ form {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    color: #5D6D7E;
+    color: var(--text-color);
     font-weight: 300;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
 }
 
 .radio-group input[type="radio"] {
@@ -395,6 +420,7 @@ form {
 .checkbox-group label {
     cursor: pointer;
     margin: 0;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
 }
 
 .form-buttons {
@@ -407,18 +433,18 @@ form {
     flex: 1;
     background-color: #85C1E9;
     border: none;
-    padding: 14px 20px;
+    padding: clamp(12px, 2vw, 14px) 20px;
     border-radius: 8px;
     color: white;
     cursor: pointer;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-main);
     font-weight: 600;
-    font-size: 1em;
+    font-size: clamp(0.9rem, 2vw, 1rem);
     transition: background-color 0.3s ease, transform 0.1s ease;
 }
 
 .btn:hover {
-    background-color: #5499C7;
+    background-color: var(--accent-color);
 }
 
 .btn:active {
@@ -440,12 +466,13 @@ form {
 
 .back-link a {
     display: inline-block;
-    background-color: #5499C7;
+    background-color: var(--accent-color);
     color: white;
     text-decoration: none;
-    padding: 12px 30px;
+    padding: clamp(10px, 2vw, 12px) clamp(20px, 4vw, 30px);
     border-radius: 8px;
     font-weight: 600;
+    font-size: clamp(0.9rem, 2vw, 1rem);
     transition: background-color 0.3s ease;
 }
 
@@ -455,7 +482,7 @@ form {
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
 }
 
@@ -463,34 +490,47 @@ form {
     color: #E74C3C;
 }
 
-/* Footer */
 .page-footer {
     background-color: #EAF2F8;
     text-align: center;
-    padding: 20px;
-    margin-top: 60px;
+    padding: clamp(15px, 3vw, 20px);
+    margin-top: clamp(30px, 8vw, 60px);
     border-top: 2px solid #D6EAF8;
 }
 
 .page-footer p {
     margin: 0;
-    color: #5D6D7E;
+    color: var(--text-color);
+    font-size: clamp(0.8rem, 2vw, 0.95rem);
+    word-wrap: break-word;
 }
 
-/* Адаптивність */
-@media (max-width: 1024px) {
+@media (min-width: 1024px) {
     .content-wrapper {
-        flex-direction: column;
-    }
-
-    .absolute-gallery-container {
-        width: 100%;
-        max-width: 600px;
-        margin: 0 auto 60px;
+        flex-direction: row;
     }
     
     .gallery-wrapper {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .absolute-gallery-container {
+        max-width: 600px;
+    }
+    
+    .gallery-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    
+    .text-content {
+        max-width: 100%;
     }
 }
 
@@ -502,33 +542,178 @@ form {
     .form-buttons {
         flex-direction: column;
     }
-
-    header h1 {
-        font-size: 2em;
-    }
-
-    .form-section {
-        padding: 25px 20px;
+    
+    .btn {
+        width: 100%;
     }
 
     .absolute-gallery-container {
-        height: 400px;
+        height: 350px;
     }
 
     .absolute-gallery-item {
-        width: 150px;
+        width: 140px;
+    }
+    
+    .absolute-gallery-item:nth-child(1) {
+        left: 10px !important;
+        top: 30px !important;
+    }
+    
+    .absolute-gallery-item:nth-child(2) {
+        left: 50% !important;
+        top: 80px !important;
+        transform: translateX(-50%);
+    }
+    
+    .absolute-gallery-item:nth-child(3) {
+        right: 10px !important;
+        left: auto !important;
+        top: 130px !important;
+    }
+    
+    .gallery-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .film-table {
+        font-size: 0.85rem;
+        min-width: 500px;
+    }
+    
+    .film-table th,
+    .film-table td {
+        padding: 8px;
+    }
+    
+    .float-left {
+        float: none;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto 20px;
+        display: block;
+    }
+    
+    header nav ul {
+        gap: 10px;
+    }
+    
+    header nav ul li a {
+        font-size: 0.85rem;
+        padding: 5px;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+    
+    .form-section {
+        padding: 20px 15px;
+    }
+    
+    .absolute-gallery-container {
+        height: 280px;
+        padding: 0 10px;
+    }
+    
+    .absolute-gallery-item {
+        width: 110px;
+    }
+    
+    .absolute-gallery-item:nth-child(1) {
+        left: 5px !important;
+        top: 20px !important;
+    }
+    
+    .absolute-gallery-item:nth-child(2) {
+        left: 50% !important;
+        top: 60px !important;
+    }
+    
+    .absolute-gallery-item:nth-child(3) {
+        right: 5px !important;
+        top: 100px !important;
+    }
+    
+    .film-table {
+        font-size: 0.75rem;
+        min-width: 450px;
+    }
+    
+    .page-footer p {
+        font-size: 0.75rem;
+        line-height: 1.6;
+    }
+    
+    header nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    header nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .forms-sticky-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    blockquote {
+        padding-left: 15px;
+        margin: 15px 0;
+    }
+    
+    article ul,
+    article ol {
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .forms-container {
+        grid-template-columns: 1fr;
     }
     
     .gallery-wrapper {
         grid-template-columns: 1fr;
     }
     
-    .film-table {
-        font-size: 0.9em;
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .absolute-gallery-item {
+        width: 90px;
     }
     
-    .film-table th,
-    .film-table td {
-        padding: 10px;
+    .film-table {
+        min-width: 380px;
+    }
+    
+    .gallery-wrapper {
+        gap: 15px;
+    }
+    
+    html {
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 1440px) {
+    main {
+        max-width: 1400px;
+    }
+    
+    .gallery-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
 }

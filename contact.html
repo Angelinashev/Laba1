@@ -4,28 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Реєстрація та Вхід</title>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    
-<link rel="stylesheet" href="styles.css">
-
+    <title>Реєстрація та Вхід - Міша Коллінз</title>
+    <meta name="description" content="Форми реєстрації, входу та зворотного зв'язку">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.ico">
 </head> 
 
 <body>
-    <header>
+    <header class="sticky-menu">
         <h1>Реєстрація та Вхід</h1>
         <nav>
             <ul>
                 <li><a href="#registration">| Реєстрація |</a></li>
                 <li><a href="#login">| Вхід |</a></li>
-                <li><a href="#feedback">| Зворотній зв'язок |</a></li>
-                <li><a href="laba.html">| Головна |</a></li>
+                <li><a href="#feedback">| Зв'язок |</a></li>
+                <li><a href="index.html">| Головна |</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Текст з обтіканням ліворуч, 3 фото справа -->
+        <!-- Секція з текстом та фото -->
         <section class="info-block">
             <div class="content-wrapper">
                 <div class="text-content">
@@ -61,7 +60,7 @@
                     </p>
                 </div>
 
-                <!-- 3 фото справа -->
+                <!-- Фото галерея справа -->
                 <div class="absolute-gallery-container">
                     <div class="absolute-gallery-item" style="left: 50px; top: 50px;">
                         <img src="images/photo2.jpg" alt="Фото 1">
@@ -78,20 +77,21 @@
             </div>
         </section>
 
-        <!-- Липке меню для форм (з'являється після галереї) -->
+        <!-- Липке меню для форм -->
         <nav class="forms-sticky-menu">
             <ul>
-                <li><a href="#registration">Форма реєстрації</a></li>
-                <li><a href="#login">Форма входу</a></li>
-                <li><a href="#feedback">Форма зворотного зв'язку</a></li>
+                <li><a href="#registration">Реєстрація</a></li>
+                <li><a href="#login">Вхід</a></li>
+                <li><a href="#feedback">Зворотній зв'язок</a></li>
             </ul>
         </nav>
 
-        <!-- Форми в одному рядку -->
+        <!-- Контейнер з формами -->
         <div class="forms-container">
+            <!-- Форма реєстрації -->
             <section id="registration" class="form-section">
                 <h2>Форма реєстрації</h2>
-                <form id="registrationForm">
+                <form id="registrationForm" action="laba.html" method="get">
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Ім'я <span class="required">*</span></label>
@@ -167,9 +167,10 @@
                 </form>
             </section>
 
+            <!-- Форма входу -->
             <section id="login" class="form-section">
                 <h2>Форма входу</h2>
-                <form id="loginForm">
+                <form id="loginForm" action="laba.html" method="get">
                     <div class="form-group">
                         <label for="loginEmail">Логін (ел. пошта) <span class="required">*</span></label>
                         <input type="email" id="loginEmail" name="loginEmail" required>
@@ -186,9 +187,10 @@
                 </form>
             </section>
 
+            <!-- Форма зворотного зв'язку -->
             <section id="feedback" class="form-section">
                 <h2>Форма зворотного зв'язку</h2>
-                <form id="feedbackForm">
+                <form id="feedbackForm" action="laba.html" method="get">
                     <div class="form-group">
                         <label for="feedbackName">Ім'я <span class="required">*</span></label>
                         <input type="text" id="feedbackName" name="feedbackName" required>
@@ -223,10 +225,18 @@
         </div>
 
         <div class="back-link">
-            <a href="laba.html">← Повернутися на головну</a>
+            <a href="index.html">← Повернутися на головну</a>
         </div>
     </main>
 
+    <footer class="page-footer">
+        <p>
+            Copyright © 2025 | 
+            mob. +38 (066) 90-92-360 | 
+            email: DinWinchester@example.com | 
+            skype: Castiel
+        </p>
+    </footer>
 </body>
 
 </html>
